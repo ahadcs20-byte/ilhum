@@ -432,17 +432,4 @@ Ilhum is an evolving personal project, and these are the areas I am actively wor
 
 *A long generated reply. Markdown is not rendered, and a relationship table appears as raw pipes and dashes.*
 
-## 7. Roadmap
-
-- [ ] Validate AI-generated output against a schema, with error handling and retry for malformed responses
-- [ ] Add automated tests, including a fixed set of prompts to check flowchart generation quality
-- [ ] Refactor the frontend into reusable components and modules
-- [ ] Render markdown in chat replies (headings, bold, tables)
-- [ ] Add persistent storage (database) for inspirations, conversations and flowcharts
-- [ ] Containerize with Docker and add a CI pipeline (lint, build, tests)
-- [ ] Improve flowchart editing and story organization
-- [ ] Add export and project management features
-
----
-
 Ilhum is a personal project exploring AI-assisted creative workflows, LLM API integration, structured AI output and interactive visualization.
