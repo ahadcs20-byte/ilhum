@@ -263,64 +263,57 @@ The key is like a password that lets Ilhum ask the AI questions.
 
 ---
 
-### Step 7: Put the key in a file
+### Step 7: Create the key file
 
-Ilhum looks for a file named exactly **`.env.local`** (it starts with a dot and has no `.txt` at the end). The file must be in the **Ilhum folder**, the same place as `package.json`.
+**This file does not exist yet. You create it.** It is not included in the download on purpose, because it holds your secret key. Its name starts with a dot, so most file managers hide it.
 
-Inside the file, put one line (use your real key instead of the made-up text):
+The file must be named exactly `.env.local` and must be in the Ilhum folder, in the same place as `package.json`.
 
-```env
-OPENROUTER_API_KEY=sk-or-paste-your-real-key-here
-```
+First check you are in the right folder:
 
-No spaces around the `=` and no quotation marks.
+**Windows (PowerShell):** `dir package.json`
+**macOS / Linux:** `ls package.json`
 
-#### Windows
+If it says the file is not found, use `cd` to go into the Ilhum folder first.
+
+Now create the file. Replace `sk-or-your-real-key` with your real key. No spaces around `=` and no quotation marks.
+
+**Windows (PowerShell)**
 
 ```powershell
-notepad .env.local
+Set-Content .env.local "OPENROUTER_API_KEY=sk-or-your-real-key"
 ```
 
-1. Notepad opens and asks **"Do you want to create a new file?"** Click **Yes**.
-2. Type the line above with your real key.
-3. Press **Ctrl + S** to save, then close Notepad.
+Use this command instead of Notepad. Notepad often saves the file as `.env.local.txt`, which Ilhum will not read.
 
-#### macOS
+**macOS / Linux**
 
 ```bash
-nano .env.local
+echo 'OPENROUTER_API_KEY=sk-or-your-real-key' > .env.local
 ```
-
-1. A text editor opens inside the terminal.
-2. Type the line above with your real key.
-3. Press **Control + O**, then **Enter** (this saves), then **Control + X** (this exits).
-
-#### Linux
-
-Same as macOS:
-
-```bash
-nano .env.local
-```
-
-Type the line, press **Ctrl + O**, **Enter**, then **Ctrl + X**.
 
 #### Check that it worked
 
 **Windows:**
 ```powershell
+dir -Force
 type .env.local
 ```
 
 **macOS / Linux:**
 ```bash
+ls -a
 cat .env.local
 ```
 
-You should see your line with your key. If it says the file is not found, you are in the wrong folder (go back to Step 4) or the file has the wrong name.
+You should see `.env.local` in the list and your line printed. The `-a` and `-Force` options are needed because the file is hidden.
 
----
+To see it in a file manager: **Linux** press **Ctrl + H**. **macOS Finder** press **Command + Shift + .**. **Windows Explorer** choose **View > Show > Hidden items** and also tick **File name extensions**.
 
+#### Important
+
+- Never upload this file to GitHub. Run `git status` and make sure `.env.local` is not listed. If it is, add `.env.local` to `.gitignore`.
+- If you change the key later, stop the app (**Ctrl + C**) and run `npm run dev` again. The file is only read at startup.
 ### Step 8: Start Ilhum
 
 ```bash
